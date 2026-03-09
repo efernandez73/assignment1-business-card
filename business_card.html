@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Card</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f0f4f8;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.instruction{
+    margin-bottom:20px;
+}
+
+/* Card container (perspective) */
+.card-container{
+    perspective:1000px;
+    cursor:pointer;
+}
+
+/* Card */
+.card{
+    width:320px;
+    height:200px;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:transform 0.7s;
+}
+
+/* Flip when clicked */
+.card-container.flipped .card{
+    transform:rotateY(180deg);
+}
+
+/* Both sides */
+.card-side{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* FRONT */
+.front{
+    background:#1e3a8a;
+    color:white;
+}
+
+/* BACK */
+.back{
+    background:white;
+    color:#111;
+    transform:rotateY(180deg);
+}
+
+/* Profile image */
+.profile{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:10px;
+}
+
+/* Text spacing */
+h2{
+    margin-bottom:8px;
+}
+
+.role{
+    margin-bottom:10px;
+}
+
+/* Buttons */
+button,a{
+    margin-top:10px;
+    padding:8px 14px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover,a:hover{
+    background:#1d4ed8;
+}
+
+</style>
+</head>
+
+<body>
+
+<p class="instruction">Click the card to flip</p>
+
+<div class="card-container" id="card">
+
+<div class="card">
+
+<!-- FRONT -->
+<div class="card-side front">
+
+<img class="profile" src="IMG_2212.JPG" alt="Edgar Fernandez">
+
+<h2>Edgar Fernandez</h2>
+<p class="role">Computer Science Student</p>
+
+<a href="https://github.com/repos">GitHub</a>
+
+</div>
+
+
+<!-- BACK -->
+<div class="card-side back">
+
+<p>I am a Computer Science student interested in software development and modern web design.</p>
+
+<p>Email: efernandez73@toromail.csudh.edu</p>
+<p>Phone: (310)-123-1234</p>
+
+<button>Contact Me</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const card = document.getElementById("card");
+
+card.addEventListener("click", function() {
+    card.classList.toggle("flipped");
+});
+
+</script>
+
+</body>
+</html>
